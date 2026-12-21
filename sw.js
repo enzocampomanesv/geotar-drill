@@ -1,5 +1,5 @@
 // Service worker: saves every file on install, then serves from the cache (works fully offline).
-const CACHE = 'gtd-cb7d2bf79a';
+const CACHE = 'gtd-0917d97e4e';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "pyodide/numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl", "pyodide/pandas-2.2.0-cp312-cp312-pyodide_2024_0_wasm32.whl", "pyodide/pyodide-lock.json", "pyodide/pyodide.asm.js", "pyodide/pyodide.asm.wasm", "pyodide/pyodide.js", "pyodide/python_dateutil-2.9.0.post0-py2.py3-none-any.whl", "pyodide/python_stdlib.zip", "pyodide/pytz-2024.1-py2.py3-none-any.whl", "pyodide/six-1.16.0-py2.py3-none-any.whl"];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {

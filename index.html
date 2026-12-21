@@ -1222,7 +1222,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 </script>
 <script>
 {
-  const el = document.getElementById('offline'), N = 16, CACHE = 'gtd-cb7d2bf79a';
+  const el = document.getElementById('offline'), N = 16, CACHE = 'gtd-0917d97e4e';
   const say = t => { if (el) el.textContent = t; };
   async function poll() {
     try {
@@ -1233,6 +1233,9 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
     setTimeout(poll, 1500);
   }
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    // A page served by an older version reloads once when the new version takes over, so an update shows at once.
+    const hadSW = !!navigator.serviceWorker.controller; let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloading) { reloading = true; location.reload(); } });
     navigator.serviceWorker.register('sw.js').then(poll).catch(() => say('offline saving unavailable here'));
   } else say('open from a web address once to save it offline');
 }
